@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Land Surface Temperature City Project — Geospatial Dashboard</title>
+    <link rel="stylesheet" href="../../_assets/app.css?v=1" />
+    <link rel="stylesheet" href="../../_assets/vendor/maplibre-gl/maplibre-gl.css" />
+    <script>
+      window.GF_PUBLISHED_MODE = true;
+      window.GF_PUBLISH_ROOT = ".";
+      window.GF_ASSETS_BASE = "../../_assets";
+    </script>
+  </head>
+  <body class="gf-published-body">
+    <div class="gf-published-shell">
+      <section id="page-gfframe" class="page page-gfframe active">
+        <div class="gf-app">
+          <header class="gf-topbar">
+            <div class="gf-topbar-icon" aria-hidden="true">🌡</div>
+            <div>
+              <div class="gf-topbar-title" id="gfTopbarTitle">Land Surface Temperature City Project</div>
+              <div class="gf-topbar-subtitle muted" id="gfTopbarSubtitle">Published project</div>
+            </div>
+            <span class="gf-badge gf-badge-project" id="gfProjectBadge">Published</span>
+            <span class="gf-badge" id="gfCityCountBadge">0 cities</span>
+            <a class="gf-export-btn" href="../../index.html">All projects</a>
+          </header>
+          <div class="gf-main">
+            <aside class="gf-sidebar">
+              <div class="gf-sidebar-section">
+                <div class="gf-sidebar-label" id="gfCityListLabel">Your cities</div>
+                <div id="gfCityList"></div>
+              </div>
+              <div class="gf-sidebar-section" id="gfKeyQueries">
+                <div class="gf-sidebar-label">Key queries</div>
+              </div>
+              <div class="gf-sidebar-section" id="gfValidationNavSection" hidden>
+                <button type="button" class="gf-action-btn gf-action-validation" id="gfJumpValidationBtn">
+                  View LST validation ↓
+                </button>
+              </div>
+              <div class="gf-sidebar-section gf-sidebar-section-last" id="gfMapLayersSection">
+                <div class="gf-sidebar-label">Map layers</div>
+                <div class="gf-layer-toggle" data-gf-layer="analysis" id="gfLayerAnalysis"><span id="gfLayerAnalysisLabel">Analysis heatmap</span><div class="gf-toggle on" role="switch" aria-checked="true"></div></div>
+                <div class="gf-layer-toggle" data-gf-layer="tracts"><span>Census tracts</span><div class="gf-toggle on" role="switch" aria-checked="true"></div></div>
+                <div class="gf-layer-toggle" data-gf-layer="density"><span>Population density</span><div class="gf-toggle" role="switch" aria-checked="false"></div></div>
+                <div class="gf-layer-toggle" data-gf-layer="income"><span>Income overlay</span><div class="gf-toggle" role="switch" aria-checked="false"></div></div>
+                <div class="gf-layer-toggle" data-gf-layer="ethnicity"><span>Ethnicity overlay</span><div class="gf-toggle" role="switch" aria-checked="false"></div></div>
+              </div>
+            </aside>
+            <div class="gf-center">
+              <div class="gf-center-viewport">
+              <div class="gf-map-area" id="gfMapArea">
+                <div class="gf-map-warning" id="gfMapWarning" hidden role="alert"></div>
+                <div class="gf-map-viewport" id="gfMapViewport">
+                  <div id="gfMapLibre" class="gf-map-libre hidden" aria-label="Interactive census tract map"></div>
+                  <p class="gf-map-empty" id="gfMapEmpty">Select a city to load map layers…</p>
+                </div>
+                <p class="gf-map-loading" id="gfMapLoading" hidden>Loading city data…</p>
+                <div class="gf-map-overlay-label" id="gfMapOverlay"></div>
+                <div class="gf-legend">
+                  <div class="gf-legend-bar">
+                    <div class="gf-legend-cell" style="background:#3d7ea6"></div>
+                    <div class="gf-legend-cell" style="background:#74add1"></div>
+                    <div class="gf-legend-cell" style="background:#abd9e9"></div>
+                    <div class="gf-legend-cell" style="background:#f3c89b"></div>
+                    <div class="gf-legend-cell" style="background:#e07b32"></div>
+                    <div class="gf-legend-cell" style="background:#c45a1a"></div>
+                    <div class="gf-legend-cell" style="background:#9b2226"></div>
+                  </div>
+                  <div class="gf-legend-labels" id="gfLegendLabels"><span id="gfLegendLow">Low</span><span id="gfLegendTitle">Analysis</span><span id="gfLegendHigh">High</span></div>
+                  <div class="gf-legend-scale" id="gfLstScaleWrap" hidden>
+                    <button type="button" class="gf-scale-btn is-active" data-gf-lst-scale="local">This city</button>
+                    <button type="button" class="gf-scale-btn" data-gf-lst-scale="project">Across cities</button>
+                  </div>
+                </div>
+                <div class="gf-map-controls">
+                  <button type="button" class="gf-map-ctrl-btn gf-validation-jump-btn" id="gfValidationJumpBtn" hidden title="Jump to validation charts">↓</button>
+                  <button type="button" class="gf-map-ctrl-btn" id="gfZoomIn" title="Zoom in">+</button>
+                  <button type="button" class="gf-map-ctrl-btn" id="gfZoomOut" title="Zoom out">−</button>
+                  <button type="button" class="gf-map-ctrl-btn" id="gfZoomReset" title="Fit to view">Fit</button>
+                  <button type="button" class="gf-map-ctrl-btn" id="gfAllCitiesBtn" title="All cities">◎</button>
+                </div>
+              </div>
+              <div class="gf-stats-row">
+                <div class="gf-stat-card"><div class="gf-stat-label">County</div><div class="gf-stat-val gf-stat-sm" id="gfStatCounty">—</div></div>
+                <div class="gf-stat-card"><div class="gf-stat-label">Census tracts</div><div class="gf-stat-val" id="gfStatTracts">—</div></div>
+                <div class="gf-stat-card"><div class="gf-stat-label">Population</div><div class="gf-stat-val gf-stat-sm" id="gfStatPopulation">—</div></div>
+                <div class="gf-stat-card"><div class="gf-stat-label">Median income</div><div class="gf-stat-val gf-stat-sm" id="gfStatIncome">—</div></div>
+                <div class="gf-stat-card"><div class="gf-stat-label">Avg. density</div><div class="gf-stat-val gf-stat-sm" id="gfStatDensity">—</div></div>
+              </div>
+              </div>
+              <section class="gf-validation-section" id="gfValidationSection" hidden>
+                <h3 class="gf-validation-heading">LST validation</h3>
+                <div class="gf-validation-wrap" id="gfValidationPanel">
+                  <p class="muted gf-validation-empty">Add reference temperatures when registering a city to see validation charts after LST runs.</p>
+                </div>
+              </section>
+            </div>
+            <aside class="gf-right-panel" id="gfRightPanel">
+              <div class="gf-panel-resize-handle" id="gfPanelResizeHandle" role="separator" aria-orientation="vertical" aria-label="Drag to resize query panel" title="Drag to resize"></div>
+              <div class="gf-panel-tab-row">
+                <button type="button" class="gf-panel-tab active" id="gfTabChat" data-gf-tab="chat">Query</button>
+                <button type="button" class="gf-panel-tab" id="gfTabCharts" data-gf-tab="charts">Charts</button>
+                <button type="button" class="gf-panel-tab" id="gfTabLayers" data-gf-tab="layers">All cities</button>
+              </div>
+              <div class="gf-panel-content" id="gfPanelChat"></div>
+              <div class="gf-panel-content" id="gfPanelCharts" hidden>
+                <div class="gf-panel-heading">Primary metric by city</div>
+                <div class="gf-chart-bar-wrap" id="gfBarChart"></div>
+              </div>
+              <div class="gf-panel-content" id="gfPanelLayers" hidden>
+                <div class="gf-panel-heading">All cities — click to focus</div>
+                <div class="gf-city-grid" id="gfCityGrid"></div>
+              </div>
+              <div class="gf-query-input-wrap">
+                <label class="sr-only" for="gfQueryInput">Ask about the dashboard</label>
+                <textarea class="gf-query-input" id="gfQueryInput" rows="2" placeholder="Ask a question about any city…"></textarea>
+                <button type="button" class="gf-send-btn" id="gfSendBtn">➤</button>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </div>
+    <script type="module" src="../../_assets/dashboard_adapter.js?v=1"></script>
+    <script src="../../_assets/limits.js?v=1" defer></script>
+    <script src="../../_assets/gf_frame_shared.js?v=1" defer></script>
+    <script src="../../_assets/gf_frame_map.js?v=1" defer></script>
+    <script src="../../_assets/static_chat.js?v=1" defer></script>
+    <script src="../../_assets/gf_frame_chat.js?v=1" defer></script>
+    <script src="../../_assets/vendor/maplibre-gl/maplibre-gl.js" defer></script>
+    <script src="../../_assets/gf_frame.js?v=1" defer></script>
+    <script src="../../_assets/publish_bootstrap.js?v=1" defer></script>
+  </body>
+</html>

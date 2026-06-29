@@ -1,0 +1,595 @@
+{
+  "id": "6c7f99198db44aca9ceaf91ef0e4a9f4",
+  "slug": "land-surface-temperature-city-project",
+  "name": "Land Surface Temperature City Project",
+  "model_id": "lst",
+  "published_at": "2026-06-29T18:40:47+00:00",
+  "ready_count": 3,
+  "cities": {
+    "milano_it_2026_06": {
+      "key": "milano_it_2026_06",
+      "address": "Milan, Italy",
+      "name": "Milan, Italy",
+      "matched_address": "Milano, Rodano, Milano, Lombardia, Italia",
+      "geocode": {
+        "matched_address": "Milano, Rodano, Milano, Lombardia, Italia",
+        "latitude": 45.4641943,
+        "longitude": 9.1896346,
+        "place_name": "Milano",
+        "country_code": "IT",
+        "country_name": "Italia",
+        "region": "global",
+        "state_fips": null,
+        "county_fips": null,
+        "county_name": "Milano",
+        "state_name": "Lombardia",
+        "state_code": ""
+      },
+      "status": "ready",
+      "color": "#3d7ea6",
+      "registered_at": "2026-06-29T18:30:17+00:00",
+      "month": 6,
+      "year": 2026,
+      "ground_truth": {
+        "ref_temps_C": [
+          23.5,
+          25.1,
+          23.0,
+          24.8
+        ],
+        "source": "user"
+      },
+      "error": null,
+      "model_id": "lst",
+      "run_stats": {
+        "min_C": 15.0,
+        "max_C": 59.49,
+        "mean_C": 33.32,
+        "median_C": 29.52,
+        "pixel_count": 40600998,
+        "validation": {
+          "skipped": false,
+          "source": "user",
+          "n_reference_readings": 4,
+          "reference_mean_C": 24.1,
+          "reference_temps_C": [
+            23.5,
+            25.1,
+            23.0,
+            24.8
+          ],
+          "lst_mean_C": 29.57,
+          "lst_median_C": 29.52,
+          "bias_C": 5.465,
+          "rmse_C": 8.6,
+          "mae_C": 6.814,
+          "n_pixels": 40600998,
+          "boxplot_sample": 10000,
+          "boxplot_url": "validation_boxplot.png",
+          "regression": {
+            "r2": 0.9565,
+            "rmse_C": 7.529,
+            "mae_C": 5.947,
+            "bias_C": 5.43,
+            "slope": 6.7851,
+            "intercept_C": -133.991,
+            "n_points": 4,
+            "method": "quantile_matched"
+          },
+          "regression_url": "validation_regression.png",
+          "regression_method": "quantile_matched",
+          "note": "Offsets compare satellite land-surface temperature (LST) to your air-temperature reference readings. LST is typically several degrees warmer than air temp on sunny days, so a positive bias is normal\u2014not an error. Station regression uses CSV latitude/longitude when provided; otherwise the regression chart quantile-matches your readings to the LST distribution."
+        },
+        "tract_mean_lst_C": 33.32
+      },
+      "lst_stats": {
+        "min_C": 15.0,
+        "max_C": 59.49,
+        "mean_C": 33.32,
+        "median_C": 29.52,
+        "pixel_count": 40600998,
+        "validation": {
+          "skipped": false,
+          "source": "user",
+          "n_reference_readings": 4,
+          "reference_mean_C": 24.1,
+          "reference_temps_C": [
+            23.5,
+            25.1,
+            23.0,
+            24.8
+          ],
+          "lst_mean_C": 29.57,
+          "lst_median_C": 29.52,
+          "bias_C": 5.465,
+          "rmse_C": 8.6,
+          "mae_C": 6.814,
+          "n_pixels": 40600998,
+          "boxplot_sample": 10000,
+          "boxplot_url": "validation_boxplot.png",
+          "regression": {
+            "r2": 0.9565,
+            "rmse_C": 7.529,
+            "mae_C": 5.947,
+            "bias_C": 5.43,
+            "slope": 6.7851,
+            "intercept_C": -133.991,
+            "n_points": 4,
+            "method": "quantile_matched"
+          },
+          "regression_url": "validation_regression.png",
+          "regression_method": "quantile_matched",
+          "note": "Offsets compare satellite land-surface temperature (LST) to your air-temperature reference readings. LST is typically several degrees warmer than air temp on sunny days, so a positive bias is normal\u2014not an error. Station regression uses CSV latitude/longitude when provided; otherwise the regression chart quantile-matches your readings to the LST distribution."
+        },
+        "tract_mean_lst_C": 33.32
+      },
+      "vector_fields": [
+        "GEOID",
+        "acs_name",
+        "population",
+        "median_income_usd",
+        "hispanic_pct",
+        "black_pct",
+        "population_density_per_km2",
+        "lst_mean_C",
+        "lst_max_C"
+      ],
+      "processed_at": "2026-06-29T18:31:10+00:00",
+      "primary_raster": "LC08_L2SP_193029_20260611_20260618_02_T1_ST_B10.TIF",
+      "summary": {
+        "tract_count": 576,
+        "county": "Milano",
+        "state": "Lombardia",
+        "total_population": null,
+        "median_income_usd": null,
+        "avg_density_per_km2": null,
+        "zone_type": "analysis_grid"
+      },
+      "map_layers": {
+        "tracts": {
+          "id": "tracts",
+          "label": "Census tracts",
+          "field": null,
+          "preview_url": null
+        },
+        "density": {
+          "id": "density",
+          "label": "Population density",
+          "field": "population_density_per_km2",
+          "preview_url": null
+        },
+        "income": {
+          "id": "income",
+          "label": "Median income",
+          "field": "median_income_usd",
+          "preview_url": null
+        },
+        "ethnicity": {
+          "id": "ethnicity",
+          "label": "Hispanic population %",
+          "field": "hispanic_pct",
+          "preview_url": null
+        }
+      },
+      "bounds_wgs84": [
+        9.036066682287023,
+        45.35582293288837,
+        9.343788770895904,
+        45.572359252915604
+      ],
+      "run_logs": "\n==============================================================\n  LC08_L2SP_193029_20260611_20260618_02_T1_ST_B10\n  Product: Landsat 8/9 Collection 2 L2SP\n==============================================================\n  Step 1: Load satellite bands\n  Step 2: TOA spectral radiance \u2014 skipped (Landsat L2 ST_B10 pre-scaled; not radiance + MTL)\n  Step 3: Brightness temperature\n  Step 4: NDVI (B04 red, B05 NIR)\n         BT  n=40,623,515  min=5.0C  mean=28.8C  max=62.8C\n         NDVI  min=-1.000  mean=0.526  max=1.000\n  Step 5: Proportion of vegetation (NDVI 0.172 \u2013 0.619)\n         Pv  mean=0.786\n  Step 6: Land surface emissivity\n         LSE  mean=0.9891\n  Step 7: Land surface temperature\n         LST  n=40,600,998  min=15.0\u00b0C  mean=29.6\u00b0C  max=59.5\u00b0C\n  Step 8: Export LST raster (classify in QGIS: Singleband pseudocolor)\n  GeoTIFF -> C:\\Users\\BCC\\Desktop\\Geospatial-GUI-main\\data\\projects\\6c7f99198db44aca9ceaf91ef0e4a9f4\\cities\\milano_it_2026_06\\uploads\\results\\LC08_L2SP_193029_20260611_20260618_02_T1_ST_B10\\LST_LC08_L2SP_193029_20260611_20260618_02_T1.tif\n",
+      "vector_layer": {
+        "token": "6c7f99198db44aca9ceaf91ef0e4a9f4:milano_it_2026_06",
+        "bounds_wgs84": [
+          9.036066682287023,
+          45.35582293288837,
+          9.343788770895904,
+          45.572359252915604
+        ],
+        "fields": [
+          "GEOID",
+          "acs_name",
+          "population",
+          "median_income_usd",
+          "hispanic_pct",
+          "black_pct",
+          "population_density_per_km2",
+          "lst_mean_C",
+          "lst_max_C"
+        ],
+        "layer": "tracts",
+        "geojson_url": "./cities/milano_it_2026_06/tracts.geojson"
+      }
+    },
+    "paris_global_2026_06": {
+      "key": "paris_global_2026_06",
+      "address": "Paris, France",
+      "name": "Paris, France",
+      "matched_address": "Paris, France (city centroid)",
+      "geocode": {
+        "matched_address": "Paris, France (city centroid)",
+        "latitude": 48.8566,
+        "longitude": 2.3522,
+        "place_name": "Paris",
+        "country_code": "",
+        "country_name": "France",
+        "region": "global",
+        "state_fips": null,
+        "county_fips": null,
+        "county_name": "France",
+        "state_name": "France",
+        "state_code": ""
+      },
+      "status": "ready",
+      "color": "#3d7ea6",
+      "registered_at": "2026-06-29T18:33:34+00:00",
+      "month": 6,
+      "year": 2026,
+      "ground_truth": {
+        "ref_temps_C": [
+          19.5,
+          21.2,
+          19.0,
+          20.8
+        ],
+        "source": "user"
+      },
+      "error": null,
+      "model_id": "lst",
+      "run_stats": {
+        "min_C": 15.0,
+        "max_C": 59.57,
+        "mean_C": 35.32,
+        "median_C": 26.74,
+        "pixel_count": 39212955,
+        "validation": {
+          "skipped": false,
+          "source": "user",
+          "n_reference_readings": 4,
+          "reference_mean_C": 20.12,
+          "reference_temps_C": [
+            19.5,
+            21.2,
+            19.0,
+            20.8
+          ],
+          "lst_mean_C": 26.84,
+          "lst_median_C": 26.74,
+          "bias_C": 6.718,
+          "rmse_C": 8.107,
+          "mae_C": 7.037,
+          "n_pixels": 39212955,
+          "boxplot_sample": 10000,
+          "boxplot_url": "validation_boxplot.png",
+          "regression": {
+            "r2": 0.9173,
+            "rmse_C": 7.165,
+            "mae_C": 6.666,
+            "bias_C": 6.666,
+            "slope": 3.6869,
+            "intercept_C": -47.407,
+            "n_points": 4,
+            "method": "quantile_matched"
+          },
+          "regression_url": "validation_regression.png",
+          "regression_method": "quantile_matched",
+          "note": "Offsets compare satellite land-surface temperature (LST) to your air-temperature reference readings. LST is typically several degrees warmer than air temp on sunny days, so a positive bias is normal\u2014not an error. Station regression uses CSV latitude/longitude when provided; otherwise the regression chart quantile-matches your readings to the LST distribution."
+        },
+        "tract_mean_lst_C": 35.32
+      },
+      "lst_stats": {
+        "min_C": 15.0,
+        "max_C": 59.57,
+        "mean_C": 35.32,
+        "median_C": 26.74,
+        "pixel_count": 39212955,
+        "validation": {
+          "skipped": false,
+          "source": "user",
+          "n_reference_readings": 4,
+          "reference_mean_C": 20.12,
+          "reference_temps_C": [
+            19.5,
+            21.2,
+            19.0,
+            20.8
+          ],
+          "lst_mean_C": 26.84,
+          "lst_median_C": 26.74,
+          "bias_C": 6.718,
+          "rmse_C": 8.107,
+          "mae_C": 7.037,
+          "n_pixels": 39212955,
+          "boxplot_sample": 10000,
+          "boxplot_url": "validation_boxplot.png",
+          "regression": {
+            "r2": 0.9173,
+            "rmse_C": 7.165,
+            "mae_C": 6.666,
+            "bias_C": 6.666,
+            "slope": 3.6869,
+            "intercept_C": -47.407,
+            "n_points": 4,
+            "method": "quantile_matched"
+          },
+          "regression_url": "validation_regression.png",
+          "regression_method": "quantile_matched",
+          "note": "Offsets compare satellite land-surface temperature (LST) to your air-temperature reference readings. LST is typically several degrees warmer than air temp on sunny days, so a positive bias is normal\u2014not an error. Station regression uses CSV latitude/longitude when provided; otherwise the regression chart quantile-matches your readings to the LST distribution."
+        },
+        "tract_mean_lst_C": 35.32
+      },
+      "vector_fields": [
+        "GEOID",
+        "acs_name",
+        "population",
+        "median_income_usd",
+        "hispanic_pct",
+        "black_pct",
+        "population_density_per_km2",
+        "lst_mean_C",
+        "lst_max_C"
+      ],
+      "processed_at": "2026-06-29T18:34:42+00:00",
+      "primary_raster": "LC09_L2SP_199026_20260613_20260616_02_T1_ST_B10.TIF",
+      "summary": {
+        "tract_count": 576,
+        "county": "France",
+        "state": "France",
+        "total_population": null,
+        "median_income_usd": null,
+        "avg_density_per_km2": null,
+        "zone_type": "analysis_grid"
+      },
+      "map_layers": {
+        "tracts": {
+          "id": "tracts",
+          "label": "Census tracts",
+          "field": null,
+          "preview_url": null
+        },
+        "density": {
+          "id": "density",
+          "label": "Population density",
+          "field": "population_density_per_km2",
+          "preview_url": null
+        },
+        "income": {
+          "id": "income",
+          "label": "Median income",
+          "field": "median_income_usd",
+          "preview_url": null
+        },
+        "ethnicity": {
+          "id": "ethnicity",
+          "label": "Hispanic population %",
+          "field": "hispanic_pct",
+          "preview_url": null
+        }
+      },
+      "bounds_wgs84": [
+        2.186871144034615,
+        48.74762454817542,
+        2.5168255178863244,
+        48.9653482616731
+      ],
+      "run_logs": "\n==============================================================\n  LC09_L2SP_199026_20260613_20260616_02_T1_ST_B10\n  Product: Landsat 8/9 Collection 2 L2SP\n==============================================================\n  Step 1: Load satellite bands\n  Step 2: TOA spectral radiance \u2014 skipped (Landsat L2 ST_B10 pre-scaled; not radiance + MTL)\n  Step 3: Brightness temperature\n  Step 4: NDVI (B04 red, B05 NIR)\n         BT  n=40,566,635  min=5.0C  mean=25.6C  max=58.4C\n         NDVI  min=-1.000  mean=0.681  max=1.000\n  Step 5: Proportion of vegetation (NDVI 0.172 \u2013 0.619)\n         Pv  mean=0.838\n  Step 6: Land surface emissivity\n         LSE  mean=0.9894\n  Step 7: Land surface temperature\n         LST  n=39,212,955  min=15.0\u00b0C  mean=26.8\u00b0C  max=59.6\u00b0C\n  Step 8: Export LST raster (classify in QGIS: Singleband pseudocolor)\n  GeoTIFF -> C:\\Users\\BCC\\Desktop\\Geospatial-GUI-main\\data\\projects\\6c7f99198db44aca9ceaf91ef0e4a9f4\\cities\\paris_global_2026_06\\uploads\\results\\LC09_L2SP_199026_20260613_20260616_02_T1_ST_B10\\LST_LC09_L2SP_199026_20260613_20260616_02_T1.tif\n",
+      "vector_layer": {
+        "token": "6c7f99198db44aca9ceaf91ef0e4a9f4:paris_global_2026_06",
+        "bounds_wgs84": [
+          2.186871144034615,
+          48.74762454817542,
+          2.5168255178863244,
+          48.9653482616731
+        ],
+        "fields": [
+          "GEOID",
+          "acs_name",
+          "population",
+          "median_income_usd",
+          "hispanic_pct",
+          "black_pct",
+          "population_density_per_km2",
+          "lst_mean_C",
+          "lst_max_C"
+        ],
+        "layer": "tracts",
+        "geojson_url": "./cities/paris_global_2026_06/tracts.geojson"
+      }
+    },
+    "madrid_global_2026_06": {
+      "key": "madrid_global_2026_06",
+      "address": "Madrid, Spain",
+      "name": "Madrid, Spain",
+      "matched_address": "Madrid, Spain (city centroid)",
+      "geocode": {
+        "matched_address": "Madrid, Spain (city centroid)",
+        "latitude": 40.4168,
+        "longitude": -3.7038,
+        "place_name": "Madrid",
+        "country_code": "",
+        "country_name": "Spain",
+        "region": "global",
+        "state_fips": null,
+        "county_fips": null,
+        "county_name": "Spain",
+        "state_name": "Spain",
+        "state_code": ""
+      },
+      "status": "ready",
+      "color": "#3d7ea6",
+      "registered_at": "2026-06-29T18:37:07+00:00",
+      "month": 6,
+      "year": 2026,
+      "ground_truth": {
+        "ref_temps_C": [
+          21.4,
+          23.5,
+          21.8,
+          24.2
+        ],
+        "source": "user"
+      },
+      "error": null,
+      "model_id": "lst",
+      "run_stats": {
+        "min_C": 15.98,
+        "max_C": 59.86,
+        "mean_C": 41.17,
+        "median_C": 41.16,
+        "pixel_count": 40691056,
+        "validation": {
+          "skipped": false,
+          "source": "user",
+          "n_reference_readings": 4,
+          "reference_mean_C": 22.73,
+          "reference_temps_C": [
+            21.4,
+            23.5,
+            21.8,
+            24.2
+          ],
+          "lst_mean_C": 40.29,
+          "lst_median_C": 41.16,
+          "bias_C": 17.565,
+          "rmse_C": 18.522,
+          "mae_C": 17.6,
+          "n_pixels": 40691056,
+          "boxplot_sample": 10000,
+          "boxplot_url": "validation_boxplot.png",
+          "regression": {
+            "r2": 0.8916,
+            "rmse_C": 18.184,
+            "mae_C": 17.792,
+            "bias_C": 17.792,
+            "slope": 3.9339,
+            "intercept_C": -48.881,
+            "n_points": 4,
+            "method": "quantile_matched"
+          },
+          "regression_url": "validation_regression.png",
+          "regression_method": "quantile_matched",
+          "note": "Offsets compare satellite land-surface temperature (LST) to your air-temperature reference readings. LST is typically several degrees warmer than air temp on sunny days, so a positive bias is normal\u2014not an error. Station regression uses CSV latitude/longitude when provided; otherwise the regression chart quantile-matches your readings to the LST distribution."
+        },
+        "tract_mean_lst_C": 41.17
+      },
+      "lst_stats": {
+        "min_C": 15.98,
+        "max_C": 59.86,
+        "mean_C": 41.17,
+        "median_C": 41.16,
+        "pixel_count": 40691056,
+        "validation": {
+          "skipped": false,
+          "source": "user",
+          "n_reference_readings": 4,
+          "reference_mean_C": 22.73,
+          "reference_temps_C": [
+            21.4,
+            23.5,
+            21.8,
+            24.2
+          ],
+          "lst_mean_C": 40.29,
+          "lst_median_C": 41.16,
+          "bias_C": 17.565,
+          "rmse_C": 18.522,
+          "mae_C": 17.6,
+          "n_pixels": 40691056,
+          "boxplot_sample": 10000,
+          "boxplot_url": "validation_boxplot.png",
+          "regression": {
+            "r2": 0.8916,
+            "rmse_C": 18.184,
+            "mae_C": 17.792,
+            "bias_C": 17.792,
+            "slope": 3.9339,
+            "intercept_C": -48.881,
+            "n_points": 4,
+            "method": "quantile_matched"
+          },
+          "regression_url": "validation_regression.png",
+          "regression_method": "quantile_matched",
+          "note": "Offsets compare satellite land-surface temperature (LST) to your air-temperature reference readings. LST is typically several degrees warmer than air temp on sunny days, so a positive bias is normal\u2014not an error. Station regression uses CSV latitude/longitude when provided; otherwise the regression chart quantile-matches your readings to the LST distribution."
+        },
+        "tract_mean_lst_C": 41.17
+      },
+      "vector_fields": [
+        "GEOID",
+        "acs_name",
+        "population",
+        "median_income_usd",
+        "hispanic_pct",
+        "black_pct",
+        "population_density_per_km2",
+        "lst_mean_C",
+        "lst_max_C"
+      ],
+      "processed_at": "2026-06-29T18:38:01+00:00",
+      "primary_raster": "LC09_L2SP_201032_20260611_20260613_02_T1_ST_B10.TIF",
+      "summary": {
+        "tract_count": 576,
+        "county": "Spain",
+        "state": "Spain",
+        "total_population": null,
+        "median_income_usd": null,
+        "avg_density_per_km2": null,
+        "zone_type": "analysis_grid"
+      },
+      "map_layers": {
+        "tracts": {
+          "id": "tracts",
+          "label": "Census tracts",
+          "field": null,
+          "preview_url": null
+        },
+        "density": {
+          "id": "density",
+          "label": "Population density",
+          "field": "population_density_per_km2",
+          "preview_url": null
+        },
+        "income": {
+          "id": "income",
+          "label": "Median income",
+          "field": "median_income_usd",
+          "preview_url": null
+        },
+        "ethnicity": {
+          "id": "ethnicity",
+          "label": "Hispanic population %",
+          "field": "hispanic_pct",
+          "preview_url": null
+        }
+      },
+      "bounds_wgs84": [
+        -3.846587770757014,
+        40.307753454251944,
+        -3.5614648747258797,
+        40.52567803531165
+      ],
+      "run_logs": "\n==============================================================\n  LC09_L2SP_201032_20260611_20260613_02_T1_ST_B10\n  Product: Landsat 8/9 Collection 2 L2SP\n==============================================================\n  Step 1: Load satellite bands\n  Step 2: TOA spectral radiance \u2014 skipped (Landsat L2 ST_B10 pre-scaled; not radiance + MTL)\n  Step 3: Brightness temperature\n  Step 4: NDVI (B04 red, B05 NIR)\n         BT  n=40,691,056  min=15.3C  mean=39.3C  max=58.7C\n         NDVI  min=-1.000  mean=0.367  max=1.000\n  Step 5: Proportion of vegetation (NDVI 0.172 \u2013 0.619)\n         Pv  mean=0.280\n  Step 6: Land surface emissivity\n         LSE  mean=0.9871\n  Step 7: Land surface temperature\n         LST  n=40,691,056  min=16.0\u00b0C  mean=40.3\u00b0C  max=59.9\u00b0C\n  Step 8: Export LST raster (classify in QGIS: Singleband pseudocolor)\n  GeoTIFF -> C:\\Users\\BCC\\Desktop\\Geospatial-GUI-main\\data\\projects\\6c7f99198db44aca9ceaf91ef0e4a9f4\\cities\\madrid_global_2026_06\\uploads\\results\\LC09_L2SP_201032_20260611_20260613_02_T1_ST_B10\\LST_LC09_L2SP_201032_20260611_20260613_02_T1.tif\n",
+      "vector_layer": {
+        "token": "6c7f99198db44aca9ceaf91ef0e4a9f4:madrid_global_2026_06",
+        "bounds_wgs84": [
+          -3.846587770757014,
+          40.307753454251944,
+          -3.5614648747258797,
+          40.52567803531165
+        ],
+        "fields": [
+          "GEOID",
+          "acs_name",
+          "population",
+          "median_income_usd",
+          "hispanic_pct",
+          "black_pct",
+          "population_density_per_km2",
+          "lst_mean_C",
+          "lst_max_C"
+        ],
+        "layer": "tracts",
+        "geojson_url": "./cities/madrid_global_2026_06/tracts.geojson"
+      }
+    }
+  }
+}

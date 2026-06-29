@@ -1,0 +1,33 @@
+{
+  "skipped": false,
+  "source": "user",
+  "n_reference_readings": 4,
+  "reference_mean_C": 22.73,
+  "reference_temps_C": [
+    21.4,
+    23.5,
+    21.8,
+    24.2
+  ],
+  "lst_mean_C": 40.29,
+  "lst_median_C": 41.16,
+  "bias_C": 17.565,
+  "rmse_C": 18.522,
+  "mae_C": 17.6,
+  "n_pixels": 40691056,
+  "boxplot_sample": 10000,
+  "boxplot_url": "validation_boxplot.png",
+  "regression": {
+    "r2": 0.8916,
+    "rmse_C": 18.184,
+    "mae_C": 17.792,
+    "bias_C": 17.792,
+    "slope": 3.9339,
+    "intercept_C": -48.881,
+    "n_points": 4,
+    "method": "quantile_matched"
+  },
+  "regression_url": "validation_regression.png",
+  "regression_method": "quantile_matched",
+  "note": "Offsets compare satellite land-surface temperature (LST) to your air-temperature reference readings. LST is typically several degrees warmer than air temp on sunny days, so a positive bias is normal\u2014not an error. Station regression uses CSV latitude/longitude when provided; otherwise the regression chart quantile-matches your readings to the LST distribution."
+}

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Published Projects — Geospatial Dashboard</title>
+    <link rel="stylesheet" href="_assets/app.css?v=1" />
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        background: #0f1419;
+        color: #e8edf2;
+        min-height: 100vh;
+      }
+      .publish-shell {
+        display: grid;
+        grid-template-columns: minmax(240px, 320px) 1fr;
+        height: 100vh;
+        min-height: 100vh;
+      }
+      .publish-sidebar {
+        border-right: 1px solid rgba(255, 255, 255, 0.08);
+        padding: 1.25rem;
+        background: #151b22;
+        overflow-y: auto;
+      }
+      .publish-brand {
+        margin: 0 0 0.25rem;
+        font-size: 1.15rem;
+      }
+      .publish-lede {
+        margin: 0 0 1.25rem;
+        color: #9aa8b5;
+        font-size: 0.9rem;
+        line-height: 1.45;
+      }
+      .publish-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      .publish-item-btn {
+        display: block;
+        box-sizing: border-box;
+        width: 100%;
+        text-align: left;
+        text-decoration: none;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(255, 255, 255, 0.03);
+        color: inherit;
+        border-radius: 10px;
+        padding: 0.75rem 0.85rem;
+        cursor: pointer;
+      }
+      .publish-item-btn:hover,
+      .publish-item-btn.is-active {
+        border-color: #3d7ea6;
+        background: rgba(61, 126, 166, 0.15);
+      }
+      .publish-item-btn:focus {
+        outline: 2px solid #3d7ea6;
+        outline-offset: 2px;
+      }
+      .publish-item-btn:focus:not(:focus-visible) {
+        outline: none;
+      }
+      .publish-item-name {
+        font-weight: 600;
+        display: block;
+      }
+      .publish-item-meta {
+        display: block;
+        margin-top: 0.2rem;
+        font-size: 0.8rem;
+        color: #9aa8b5;
+      }
+      .publish-empty {
+        color: #9aa8b5;
+        font-size: 0.9rem;
+        line-height: 1.5;
+      }
+      .publish-viewer {
+        position: relative;
+        background: #0b1015;
+        min-height: 0;
+        overflow: hidden;
+      }
+      .publish-viewer iframe {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        display: none;
+        background: #0b1015;
+      }
+      .publish-viewer iframe.is-visible {
+        display: block;
+      }
+      .publish-placeholder {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        color: #9aa8b5;
+        padding: 2rem;
+        text-align: center;
+        z-index: 1;
+      }
+      .publish-placeholder.is-hidden {
+        display: none;
+      }
+      @media (max-width: 900px) {
+        .publish-shell {
+          grid-template-columns: 1fr;
+          height: auto;
+          min-height: 100vh;
+        }
+        .publish-sidebar {
+          border-right: 0;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .publish-viewer {
+          min-height: 70vh;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="publish-shell">
+      <aside class="publish-sidebar">
+        <h1 class="publish-brand">Published projects</h1>
+        <p class="publish-lede">
+          Static dashboards saved from the Geospatial Dashboard app. Select a project to view it below.
+        </p>
+        <ul class="publish-list" id="publishList"></ul>
+        <p class="publish-empty" id="publishEmpty" hidden>
+          No published projects yet. Run analysis locally, open <strong>Your project</strong>, then click
+          <strong>Save project</strong>. Commit and push <code>publish/projects.json</code> with
+          <code>publish/projects/</code> for GitHub Pages.
+        </p>
+        <p class="publish-empty" id="publishError" hidden></p>
+      </aside>
+      <main class="publish-viewer" id="publishViewer">
+        <div class="publish-placeholder" id="publishPlaceholder">
+          Select a published project from the list.
+        </div>
+        <iframe id="publishFrame" name="publishFrame" title="Published project viewer"></iframe>
+      </main>
+    </div>
+    <script>
+      (function () {
+        const listEl = document.getElementById("publishList");
+        const emptyEl = document.getElementById("publishEmpty");
+        const errorEl = document.getElementById("publishError");
+        const frameEl = document.getElementById("publishFrame");
+        const placeholderEl = document.getElementById("publishPlaceholder");
+        const publishBase = new URL("./", window.location.href);
+
+        function viewerHref(entry) {
+          return new URL(entry.viewer_url, publishBase).href;
+        }
+
+        function revealViewer() {
+          placeholderEl.classList.add("is-hidden");
+          frameEl.classList.add("is-visible");
+        }
+
+        function setActive(slug) {
+          listEl.querySelectorAll(".publish-item-btn").forEach((btn) => {
+            btn.classList.toggle("is-active", btn.dataset.slug === slug);
+          });
+        }
+
+        function showProject(entry, { updateHistory = true } = {}) {
+          if (!entry?.viewer_url) return;
+          const href = viewerHref(entry);
+          revealViewer();
+          if (frameEl.src !== href) {
+            frameEl.src = href;
+          }
+          setActive(entry.slug);
+          if (updateHistory && history.replaceState) {
+            history.replaceState(null, "", `?project=${encodeURIComponent(entry.slug)}`);
+          }
+        }
+
+        function renderCatalog(catalog) {
+          listEl.innerHTML = "";
+          errorEl.hidden = true;
+          if (!catalog.length) {
+            emptyEl.hidden = false;
+            return;
+          }
+          emptyEl.hidden = true;
+          catalog.forEach((entry) => {
+            const li = document.createElement("li");
+            const link = document.createElement("a");
+            link.className = "publish-item-btn";
+            link.dataset.slug = entry.slug;
+            link.href = viewerHref(entry);
+            link.target = "publishFrame";
+            link.innerHTML =
+              `<span class="publish-item-name">${entry.name || entry.slug}</span>` +
+              `<span class="publish-item-meta">${entry.ready_count || 0} cities · ${entry.model_id || "lst"} · ${new Date(entry.published_at || Date.now()).toLocaleDateString()}</span>`;
+            link.addEventListener("click", (event) => {
+              event.preventDefault();
+              showProject(entry);
+            });
+            li.appendChild(link);
+            listEl.appendChild(li);
+          });
+
+          const params = new URLSearchParams(location.search);
+          const wanted = params.get("project");
+          const initial = catalog.find((e) => e.slug === wanted) || catalog[0];
+          if (initial) showProject(initial, { updateHistory: !wanted });
+        }
+
+        fetch(new URL("projects.json", publishBase), { cache: "no-store" })
+          .then((res) => {
+            if (!res.ok) {
+              throw new Error(`Could not load projects.json (${res.status})`);
+            }
+            return res.json();
+          })
+          .then((catalog) => renderCatalog(Array.isArray(catalog) ? catalog : []))
+          .catch((err) => {
+            emptyEl.hidden = true;
+            errorEl.hidden = false;
+            errorEl.textContent =
+              (err && err.message ? err.message + ". " : "") +
+              "Open this page at /publish/index.html locally, or at your GitHub Pages site root " +
+              "(not /publish/ on GitHub — the workflow deploys the publish folder as the site root).";
+          });
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,1059 @@
+{
+  "model_id": "lst",
+  "city_comparison": {
+    "metric": "mean_C",
+    "cities": [
+      {
+        "key": "milano_it_2026_06",
+        "name": "Milan, Italy",
+        "metric": "mean_C",
+        "value": 33.32,
+        "run_stats": {
+          "min_C": 15.0,
+          "max_C": 59.49,
+          "mean_C": 33.32,
+          "median_C": 29.52,
+          "pixel_count": 40600998,
+          "validation": {
+            "skipped": false,
+            "source": "user",
+            "n_reference_readings": 4,
+            "reference_mean_C": 24.1,
+            "reference_temps_C": [
+              23.5,
+              25.1,
+              23.0,
+              24.8
+            ],
+            "lst_mean_C": 29.57,
+            "lst_median_C": 29.52,
+            "bias_C": 5.465,
+            "rmse_C": 8.6,
+            "mae_C": 6.814,
+            "n_pixels": 40600998,
+            "boxplot_sample": 10000,
+            "boxplot_url": "validation_boxplot.png",
+            "regression": {
+              "r2": 0.9565,
+              "rmse_C": 7.529,
+              "mae_C": 5.947,
+              "bias_C": 5.43,
+              "slope": 6.7851,
+              "intercept_C": -133.991,
+              "n_points": 4,
+              "method": "quantile_matched"
+            },
+            "regression_url": "validation_regression.png",
+            "regression_method": "quantile_matched",
+            "note": "Offsets compare satellite land-surface temperature (LST) to your air-temperature reference readings. LST is typically several degrees warmer than air temp on sunny days, so a positive bias is normal\u2014not an error. Station regression uses CSV latitude/longitude when provided; otherwise the regression chart quantile-matches your readings to the LST distribution."
+          },
+          "tract_mean_lst_C": 33.32
+        },
+        "summary": {
+          "tract_count": 576,
+          "county": "Milano",
+          "state": "Lombardia",
+          "total_population": null,
+          "median_income_usd": null,
+          "avg_density_per_km2": null,
+          "zone_type": "analysis_grid"
+        }
+      },
+      {
+        "key": "paris_global_2026_06",
+        "name": "Paris, France",
+        "metric": "mean_C",
+        "value": 35.32,
+        "run_stats": {
+          "min_C": 15.0,
+          "max_C": 59.57,
+          "mean_C": 35.32,
+          "median_C": 26.74,
+          "pixel_count": 39212955,
+          "validation": {
+            "skipped": false,
+            "source": "user",
+            "n_reference_readings": 4,
+            "reference_mean_C": 20.12,
+            "reference_temps_C": [
+              19.5,
+              21.2,
+              19.0,
+              20.8
+            ],
+            "lst_mean_C": 26.84,
+            "lst_median_C": 26.74,
+            "bias_C": 6.718,
+            "rmse_C": 8.107,
+            "mae_C": 7.037,
+            "n_pixels": 39212955,
+            "boxplot_sample": 10000,
+            "boxplot_url": "validation_boxplot.png",
+            "regression": {
+              "r2": 0.9173,
+              "rmse_C": 7.165,
+              "mae_C": 6.666,
+              "bias_C": 6.666,
+              "slope": 3.6869,
+              "intercept_C": -47.407,
+              "n_points": 4,
+              "method": "quantile_matched"
+            },
+            "regression_url": "validation_regression.png",
+            "regression_method": "quantile_matched",
+            "note": "Offsets compare satellite land-surface temperature (LST) to your air-temperature reference readings. LST is typically several degrees warmer than air temp on sunny days, so a positive bias is normal\u2014not an error. Station regression uses CSV latitude/longitude when provided; otherwise the regression chart quantile-matches your readings to the LST distribution."
+          },
+          "tract_mean_lst_C": 35.32
+        },
+        "summary": {
+          "tract_count": 576,
+          "county": "France",
+          "state": "France",
+          "total_population": null,
+          "median_income_usd": null,
+          "avg_density_per_km2": null,
+          "zone_type": "analysis_grid"
+        }
+      },
+      {
+        "key": "madrid_global_2026_06",
+        "name": "Madrid, Spain",
+        "metric": "mean_C",
+        "value": 41.17,
+        "run_stats": {
+          "min_C": 15.98,
+          "max_C": 59.86,
+          "mean_C": 41.17,
+          "median_C": 41.16,
+          "pixel_count": 40691056,
+          "validation": {
+            "skipped": false,
+            "source": "user",
+            "n_reference_readings": 4,
+            "reference_mean_C": 22.73,
+            "reference_temps_C": [
+              21.4,
+              23.5,
+              21.8,
+              24.2
+            ],
+            "lst_mean_C": 40.29,
+            "lst_median_C": 41.16,
+            "bias_C": 17.565,
+            "rmse_C": 18.522,
+            "mae_C": 17.6,
+            "n_pixels": 40691056,
+            "boxplot_sample": 10000,
+            "boxplot_url": "validation_boxplot.png",
+            "regression": {
+              "r2": 0.8916,
+              "rmse_C": 18.184,
+              "mae_C": 17.792,
+              "bias_C": 17.792,
+              "slope": 3.9339,
+              "intercept_C": -48.881,
+              "n_points": 4,
+              "method": "quantile_matched"
+            },
+            "regression_url": "validation_regression.png",
+            "regression_method": "quantile_matched",
+            "note": "Offsets compare satellite land-surface temperature (LST) to your air-temperature reference readings. LST is typically several degrees warmer than air temp on sunny days, so a positive bias is normal\u2014not an error. Station regression uses CSV latitude/longitude when provided; otherwise the regression chart quantile-matches your readings to the LST distribution."
+          },
+          "tract_mean_lst_C": 41.17
+        },
+        "summary": {
+          "tract_count": 576,
+          "county": "Spain",
+          "state": "Spain",
+          "total_population": null,
+          "median_income_usd": null,
+          "avg_density_per_km2": null,
+          "zone_type": "analysis_grid"
+        }
+      }
+    ],
+    "project_id": "6c7f99198db44aca9ceaf91ef0e4a9f4",
+    "summary": "Madrid, Spain has higher mean C (41.17) than Milan, Italy (33.32); difference \u2248 7.85.",
+    "difference": 7.85,
+    "highest": {
+      "key": "madrid_global_2026_06",
+      "name": "Madrid, Spain",
+      "metric": "mean_C",
+      "value": 41.17,
+      "run_stats": {
+        "min_C": 15.98,
+        "max_C": 59.86,
+        "mean_C": 41.17,
+        "median_C": 41.16,
+        "pixel_count": 40691056,
+        "validation": {
+          "skipped": false,
+          "source": "user",
+          "n_reference_readings": 4,
+          "reference_mean_C": 22.73,
+          "reference_temps_C": [
+            21.4,
+            23.5,
+            21.8,
+            24.2
+          ],
+          "lst_mean_C": 40.29,
+          "lst_median_C": 41.16,
+          "bias_C": 17.565,
+          "rmse_C": 18.522,
+          "mae_C": 17.6,
+          "n_pixels": 40691056,
+          "boxplot_sample": 10000,
+          "boxplot_url": "validation_boxplot.png",
+          "regression": {
+            "r2": 0.8916,
+            "rmse_C": 18.184,
+            "mae_C": 17.792,
+            "bias_C": 17.792,
+            "slope": 3.9339,
+            "intercept_C": -48.881,
+            "n_points": 4,
+            "method": "quantile_matched"
+          },
+          "regression_url": "validation_regression.png",
+          "regression_method": "quantile_matched",
+          "note": "Offsets compare satellite land-surface temperature (LST) to your air-temperature reference readings. LST is typically several degrees warmer than air temp on sunny days, so a positive bias is normal\u2014not an error. Station regression uses CSV latitude/longitude when provided; otherwise the regression chart quantile-matches your readings to the LST distribution."
+        },
+        "tract_mean_lst_C": 41.17
+      },
+      "summary": {
+        "tract_count": 576,
+        "county": "Spain",
+        "state": "Spain",
+        "total_population": null,
+        "median_income_usd": null,
+        "avg_density_per_km2": null,
+        "zone_type": "analysis_grid"
+      }
+    },
+    "lowest": {
+      "key": "milano_it_2026_06",
+      "name": "Milan, Italy",
+      "metric": "mean_C",
+      "value": 33.32,
+      "run_stats": {
+        "min_C": 15.0,
+        "max_C": 59.49,
+        "mean_C": 33.32,
+        "median_C": 29.52,
+        "pixel_count": 40600998,
+        "validation": {
+          "skipped": false,
+          "source": "user",
+          "n_reference_readings": 4,
+          "reference_mean_C": 24.1,
+          "reference_temps_C": [
+            23.5,
+            25.1,
+            23.0,
+            24.8
+          ],
+          "lst_mean_C": 29.57,
+          "lst_median_C": 29.52,
+          "bias_C": 5.465,
+          "rmse_C": 8.6,
+          "mae_C": 6.814,
+          "n_pixels": 40600998,
+          "boxplot_sample": 10000,
+          "boxplot_url": "validation_boxplot.png",
+          "regression": {
+            "r2": 0.9565,
+            "rmse_C": 7.529,
+            "mae_C": 5.947,
+            "bias_C": 5.43,
+            "slope": 6.7851,
+            "intercept_C": -133.991,
+            "n_points": 4,
+            "method": "quantile_matched"
+          },
+          "regression_url": "validation_regression.png",
+          "regression_method": "quantile_matched",
+          "note": "Offsets compare satellite land-surface temperature (LST) to your air-temperature reference readings. LST is typically several degrees warmer than air temp on sunny days, so a positive bias is normal\u2014not an error. Station regression uses CSV latitude/longitude when provided; otherwise the regression chart quantile-matches your readings to the LST distribution."
+        },
+        "tract_mean_lst_C": 33.32
+      },
+      "summary": {
+        "tract_count": 576,
+        "county": "Milano",
+        "state": "Lombardia",
+        "total_population": null,
+        "median_income_usd": null,
+        "avg_density_per_km2": null,
+        "zone_type": "analysis_grid"
+      }
+    }
+  },
+  "project_equity_burden": {
+    "project_id": "6c7f99198db44aca9ceaf91ef0e4a9f4",
+    "project_name": "Land Surface Temperature City Project",
+    "city_count": 3,
+    "summary": "Across 3 cities, the greatest combined heat-equity burden is Grid G0089 in Madrid (51.08\u00b0C, n/a income).",
+    "cities": [
+      {
+        "city": "Milan, Italy",
+        "methodology": "Burden score = z(LST) - z(median income) + 0.5*z(Hispanic %) + 0.5*z(Black %) + 0.25*z(population density). Higher score = greater combined heat and socioeconomic vulnerability. High LST alone does not imply high burden if income is high.",
+        "income_filter_usd": null,
+        "lst_top_quartile_C": 36.2,
+        "high_lst_tract_count": 0,
+        "tract_count_analyzed": 494,
+        "top_burdened_tracts": [
+          {
+            "GEOID": "G0058",
+            "acs_name": "Grid G0058",
+            "lst_mean_C": 41.01,
+            "lst_max_C": 45.31,
+            "burden_score": 1.926
+          },
+          {
+            "GEOID": "G0113",
+            "acs_name": "Grid G0113",
+            "lst_mean_C": 40.79,
+            "lst_max_C": 46.93,
+            "burden_score": 1.871
+          },
+          {
+            "GEOID": "G0225",
+            "acs_name": "Grid G0225",
+            "lst_mean_C": 40.45,
+            "lst_max_C": 43.63,
+            "burden_score": 1.786
+          },
+          {
+            "GEOID": "G0274",
+            "acs_name": "Grid G0274",
+            "lst_mean_C": 40.43,
+            "lst_max_C": 42.67,
+            "burden_score": 1.781
+          },
+          {
+            "GEOID": "G0256",
+            "acs_name": "Grid G0256",
+            "lst_mean_C": 40.2,
+            "lst_max_C": 45.49,
+            "burden_score": 1.723
+          },
+          {
+            "GEOID": "G0249",
+            "acs_name": "Grid G0249",
+            "lst_mean_C": 40.14,
+            "lst_max_C": 44.02,
+            "burden_score": 1.708
+          },
+          {
+            "GEOID": "G0229",
+            "acs_name": "Grid G0229",
+            "lst_mean_C": 40.05,
+            "lst_max_C": 42.76,
+            "burden_score": 1.685
+          },
+          {
+            "GEOID": "G0273",
+            "acs_name": "Grid G0273",
+            "lst_mean_C": 39.94,
+            "lst_max_C": 42.54,
+            "burden_score": 1.658
+          },
+          {
+            "GEOID": "G0358",
+            "acs_name": "Grid G0358",
+            "lst_mean_C": 39.85,
+            "lst_max_C": 45.47,
+            "burden_score": 1.635
+          },
+          {
+            "GEOID": "G0276",
+            "acs_name": "Grid G0276",
+            "lst_mean_C": 39.72,
+            "lst_max_C": 41.75,
+            "burden_score": 1.603
+          }
+        ],
+        "highest_lst_tract": {
+          "GEOID": "G0058",
+          "acs_name": "Grid G0058",
+          "lst_mean_C": 41.01,
+          "lst_max_C": 45.31,
+          "burden_score": 1.926
+        },
+        "summary": "In Milan, Italy, the highest heat-equity burden tract is Grid G0058 (41.01\u00b0C, n/a income).",
+        "city_key": "milano_it_2026_06"
+      },
+      {
+        "city": "Paris, France",
+        "methodology": "Burden score = z(LST) - z(median income) + 0.5*z(Hispanic %) + 0.5*z(Black %) + 0.25*z(population density). Higher score = greater combined heat and socioeconomic vulnerability. High LST alone does not imply high burden if income is high.",
+        "income_filter_usd": null,
+        "lst_top_quartile_C": 38.45,
+        "high_lst_tract_count": 0,
+        "tract_count_analyzed": 576,
+        "top_burdened_tracts": [
+          {
+            "GEOID": "G0465",
+            "acs_name": "Grid G0465",
+            "lst_mean_C": 43.61,
+            "lst_max_C": 49.84,
+            "burden_score": 1.749
+          },
+          {
+            "GEOID": "G0012",
+            "acs_name": "Grid G0012",
+            "lst_mean_C": 43.12,
+            "lst_max_C": 49.46,
+            "burden_score": 1.646
+          },
+          {
+            "GEOID": "G0498",
+            "acs_name": "Grid G0498",
+            "lst_mean_C": 43.02,
+            "lst_max_C": 51.95,
+            "burden_score": 1.625
+          },
+          {
+            "GEOID": "G0036",
+            "acs_name": "Grid G0036",
+            "lst_mean_C": 42.99,
+            "lst_max_C": 50.56,
+            "burden_score": 1.618
+          },
+          {
+            "GEOID": "G0425",
+            "acs_name": "Grid G0425",
+            "lst_mean_C": 42.95,
+            "lst_max_C": 50.18,
+            "burden_score": 1.61
+          },
+          {
+            "GEOID": "G0035",
+            "acs_name": "Grid G0035",
+            "lst_mean_C": 42.92,
+            "lst_max_C": 50.92,
+            "burden_score": 1.603
+          },
+          {
+            "GEOID": "G0549",
+            "acs_name": "Grid G0549",
+            "lst_mean_C": 42.89,
+            "lst_max_C": 53.03,
+            "burden_score": 1.597
+          },
+          {
+            "GEOID": "G0496",
+            "acs_name": "Grid G0496",
+            "lst_mean_C": 42.89,
+            "lst_max_C": 51.01,
+            "burden_score": 1.597
+          },
+          {
+            "GEOID": "G0529",
+            "acs_name": "Grid G0529",
+            "lst_mean_C": 42.76,
+            "lst_max_C": 48.44,
+            "burden_score": 1.57
+          },
+          {
+            "GEOID": "G0449",
+            "acs_name": "Grid G0449",
+            "lst_mean_C": 42.64,
+            "lst_max_C": 58.25,
+            "burden_score": 1.544
+          }
+        ],
+        "highest_lst_tract": {
+          "GEOID": "G0465",
+          "acs_name": "Grid G0465",
+          "lst_mean_C": 43.61,
+          "lst_max_C": 49.84,
+          "burden_score": 1.749
+        },
+        "summary": "In Paris, France, the highest heat-equity burden tract is Grid G0465 (43.61\u00b0C, n/a income).",
+        "city_key": "paris_global_2026_06"
+      },
+      {
+        "city": "Madrid, Spain",
+        "methodology": "Burden score = z(LST) - z(median income) + 0.5*z(Hispanic %) + 0.5*z(Black %) + 0.25*z(population density). Higher score = greater combined heat and socioeconomic vulnerability. High LST alone does not imply high burden if income is high.",
+        "income_filter_usd": null,
+        "lst_top_quartile_C": 43.14,
+        "high_lst_tract_count": 0,
+        "tract_count_analyzed": 576,
+        "top_burdened_tracts": [
+          {
+            "GEOID": "G0089",
+            "acs_name": "Grid G0089",
+            "lst_mean_C": 51.08,
+            "lst_max_C": 54.76,
+            "burden_score": 3.284
+          },
+          {
+            "GEOID": "G0071",
+            "acs_name": "Grid G0071",
+            "lst_mean_C": 50.65,
+            "lst_max_C": 54.36,
+            "burden_score": 3.141
+          },
+          {
+            "GEOID": "G0047",
+            "acs_name": "Grid G0047",
+            "lst_mean_C": 48.83,
+            "lst_max_C": 54.37,
+            "burden_score": 2.538
+          },
+          {
+            "GEOID": "G0095",
+            "acs_name": "Grid G0095",
+            "lst_mean_C": 48.75,
+            "lst_max_C": 54.24,
+            "burden_score": 2.512
+          },
+          {
+            "GEOID": "G0218",
+            "acs_name": "Grid G0218",
+            "lst_mean_C": 48.68,
+            "lst_max_C": 50.81,
+            "burden_score": 2.488
+          },
+          {
+            "GEOID": "G0088",
+            "acs_name": "Grid G0088",
+            "lst_mean_C": 48.68,
+            "lst_max_C": 53.41,
+            "burden_score": 2.488
+          },
+          {
+            "GEOID": "G0046",
+            "acs_name": "Grid G0046",
+            "lst_mean_C": 48.67,
+            "lst_max_C": 51.93,
+            "burden_score": 2.485
+          },
+          {
+            "GEOID": "G0067",
+            "acs_name": "Grid G0067",
+            "lst_mean_C": 48.62,
+            "lst_max_C": 51.91,
+            "burden_score": 2.469
+          },
+          {
+            "GEOID": "G0090",
+            "acs_name": "Grid G0090",
+            "lst_mean_C": 48.45,
+            "lst_max_C": 53.43,
+            "burden_score": 2.412
+          },
+          {
+            "GEOID": "G0112",
+            "acs_name": "Grid G0112",
+            "lst_mean_C": 48.38,
+            "lst_max_C": 52.77,
+            "burden_score": 2.389
+          }
+        ],
+        "highest_lst_tract": {
+          "GEOID": "G0089",
+          "acs_name": "Grid G0089",
+          "lst_mean_C": 51.08,
+          "lst_max_C": 54.76,
+          "burden_score": 3.284
+        },
+        "summary": "In Madrid, Spain, the highest heat-equity burden tract is Grid G0089 (51.08\u00b0C, n/a income).",
+        "city_key": "madrid_global_2026_06"
+      }
+    ],
+    "top_burdened_tracts": [
+      {
+        "GEOID": "G0089",
+        "acs_name": "Grid G0089",
+        "lst_mean_C": 51.08,
+        "lst_max_C": 54.76,
+        "burden_score": 3.284,
+        "city": "Madrid, Spain",
+        "city_key": "madrid_global_2026_06"
+      },
+      {
+        "GEOID": "G0071",
+        "acs_name": "Grid G0071",
+        "lst_mean_C": 50.65,
+        "lst_max_C": 54.36,
+        "burden_score": 3.141,
+        "city": "Madrid, Spain",
+        "city_key": "madrid_global_2026_06"
+      },
+      {
+        "GEOID": "G0047",
+        "acs_name": "Grid G0047",
+        "lst_mean_C": 48.83,
+        "lst_max_C": 54.37,
+        "burden_score": 2.538,
+        "city": "Madrid, Spain",
+        "city_key": "madrid_global_2026_06"
+      },
+      {
+        "GEOID": "G0095",
+        "acs_name": "Grid G0095",
+        "lst_mean_C": 48.75,
+        "lst_max_C": 54.24,
+        "burden_score": 2.512,
+        "city": "Madrid, Spain",
+        "city_key": "madrid_global_2026_06"
+      },
+      {
+        "GEOID": "G0218",
+        "acs_name": "Grid G0218",
+        "lst_mean_C": 48.68,
+        "lst_max_C": 50.81,
+        "burden_score": 2.488,
+        "city": "Madrid, Spain",
+        "city_key": "madrid_global_2026_06"
+      },
+      {
+        "GEOID": "G0088",
+        "acs_name": "Grid G0088",
+        "lst_mean_C": 48.68,
+        "lst_max_C": 53.41,
+        "burden_score": 2.488,
+        "city": "Madrid, Spain",
+        "city_key": "madrid_global_2026_06"
+      },
+      {
+        "GEOID": "G0046",
+        "acs_name": "Grid G0046",
+        "lst_mean_C": 48.67,
+        "lst_max_C": 51.93,
+        "burden_score": 2.485,
+        "city": "Madrid, Spain",
+        "city_key": "madrid_global_2026_06"
+      },
+      {
+        "GEOID": "G0067",
+        "acs_name": "Grid G0067",
+        "lst_mean_C": 48.62,
+        "lst_max_C": 51.91,
+        "burden_score": 2.469,
+        "city": "Madrid, Spain",
+        "city_key": "madrid_global_2026_06"
+      },
+      {
+        "GEOID": "G0090",
+        "acs_name": "Grid G0090",
+        "lst_mean_C": 48.45,
+        "lst_max_C": 53.43,
+        "burden_score": 2.412,
+        "city": "Madrid, Spain",
+        "city_key": "madrid_global_2026_06"
+      },
+      {
+        "GEOID": "G0112",
+        "acs_name": "Grid G0112",
+        "lst_mean_C": 48.38,
+        "lst_max_C": 52.77,
+        "burden_score": 2.389,
+        "city": "Madrid, Spain",
+        "city_key": "madrid_global_2026_06"
+      }
+    ]
+  },
+  "cities": {
+    "milano_it_2026_06": {
+      "equity_burden": {
+        "city": "Milan, Italy",
+        "methodology": "Burden score = z(LST) - z(median income) + 0.5*z(Hispanic %) + 0.5*z(Black %) + 0.25*z(population density). Higher score = greater combined heat and socioeconomic vulnerability. High LST alone does not imply high burden if income is high.",
+        "income_filter_usd": null,
+        "lst_top_quartile_C": 36.2,
+        "high_lst_tract_count": 0,
+        "tract_count_analyzed": 494,
+        "top_burdened_tracts": [
+          {
+            "GEOID": "G0058",
+            "acs_name": "Grid G0058",
+            "lst_mean_C": 41.01,
+            "lst_max_C": 45.31,
+            "burden_score": 1.926
+          },
+          {
+            "GEOID": "G0113",
+            "acs_name": "Grid G0113",
+            "lst_mean_C": 40.79,
+            "lst_max_C": 46.93,
+            "burden_score": 1.871
+          },
+          {
+            "GEOID": "G0225",
+            "acs_name": "Grid G0225",
+            "lst_mean_C": 40.45,
+            "lst_max_C": 43.63,
+            "burden_score": 1.786
+          },
+          {
+            "GEOID": "G0274",
+            "acs_name": "Grid G0274",
+            "lst_mean_C": 40.43,
+            "lst_max_C": 42.67,
+            "burden_score": 1.781
+          },
+          {
+            "GEOID": "G0256",
+            "acs_name": "Grid G0256",
+            "lst_mean_C": 40.2,
+            "lst_max_C": 45.49,
+            "burden_score": 1.723
+          },
+          {
+            "GEOID": "G0249",
+            "acs_name": "Grid G0249",
+            "lst_mean_C": 40.14,
+            "lst_max_C": 44.02,
+            "burden_score": 1.708
+          },
+          {
+            "GEOID": "G0229",
+            "acs_name": "Grid G0229",
+            "lst_mean_C": 40.05,
+            "lst_max_C": 42.76,
+            "burden_score": 1.685
+          },
+          {
+            "GEOID": "G0273",
+            "acs_name": "Grid G0273",
+            "lst_mean_C": 39.94,
+            "lst_max_C": 42.54,
+            "burden_score": 1.658
+          },
+          {
+            "GEOID": "G0358",
+            "acs_name": "Grid G0358",
+            "lst_mean_C": 39.85,
+            "lst_max_C": 45.47,
+            "burden_score": 1.635
+          },
+          {
+            "GEOID": "G0276",
+            "acs_name": "Grid G0276",
+            "lst_mean_C": 39.72,
+            "lst_max_C": 41.75,
+            "burden_score": 1.603
+          }
+        ],
+        "highest_lst_tract": {
+          "GEOID": "G0058",
+          "acs_name": "Grid G0058",
+          "lst_mean_C": 41.01,
+          "lst_max_C": 45.31,
+          "burden_score": 1.926
+        },
+        "summary": "In Milan, Italy, the highest heat-equity burden tract is Grid G0058 (41.01\u00b0C, n/a income)."
+      },
+      "layer_correlations": {
+        "city": "Milan, Italy",
+        "tract_count": 494,
+        "layers_analyzed": [
+          "LST (\u00b0C)",
+          "Median income ($)",
+          "Population density (per km\u00b2)",
+          "Hispanic population share (%)",
+          "Black population share (%)"
+        ],
+        "correlations": [],
+        "summary": "No overlapping tract data for the selected layers.",
+        "note": "Pearson r measures linear association across census tracts, not causation. Values near 0 mean little linear relationship."
+      },
+      "validation": {
+        "reference_mean_C": 24.1,
+        "reference_temps_C": [
+          23.5,
+          25.1,
+          23.0,
+          24.8
+        ],
+        "lst_mean_C": 29.57,
+        "lst_median_C": 29.52,
+        "bias_C": 5.465,
+        "rmse_C": 8.6,
+        "mae_C": 6.814,
+        "n_reference_readings": 4,
+        "n_pixels": 40600998,
+        "regression_method": "quantile_matched",
+        "interpretation": "Reference readings are air temperature; satellite values are land-surface temperature (LST). Positive bias is expected on sunny days.",
+        "regression": {
+          "r2": 0.9565,
+          "rmse_C": 7.529,
+          "mae_C": 5.947,
+          "bias_C": 5.43,
+          "slope": 6.7851,
+          "intercept_C": -133.991,
+          "n_points": 4,
+          "method": "quantile_matched"
+        }
+      },
+      "validation_summary": "LST validation (your air-temperature references vs satellite land-surface temperature):\n- Reference mean: 24.1\u00b0C (4 readings)\n- Satellite LST mean: 29.57\u00b0C\n- Bias (LST \u2212 reference): 5.465\u00b0C\n- RMSE: 8.6\u00b0C\n- MAE: 6.814\u00b0C\n- Distribution comparison: R\u00b2 0.9565, RMSE 7.529\u00b0C (quantile-matched; add lat/lon in CSV for station regression)\n- Interpretation: reference readings are air temperature; satellite values are land-surface temperature (LST). LST is typically several degrees warmer on sunny days, so a positive bias is expected\u2014not a sign the retrieval failed."
+    },
+    "paris_global_2026_06": {
+      "equity_burden": {
+        "city": "Paris, France",
+        "methodology": "Burden score = z(LST) - z(median income) + 0.5*z(Hispanic %) + 0.5*z(Black %) + 0.25*z(population density). Higher score = greater combined heat and socioeconomic vulnerability. High LST alone does not imply high burden if income is high.",
+        "income_filter_usd": null,
+        "lst_top_quartile_C": 38.45,
+        "high_lst_tract_count": 0,
+        "tract_count_analyzed": 576,
+        "top_burdened_tracts": [
+          {
+            "GEOID": "G0465",
+            "acs_name": "Grid G0465",
+            "lst_mean_C": 43.61,
+            "lst_max_C": 49.84,
+            "burden_score": 1.749
+          },
+          {
+            "GEOID": "G0012",
+            "acs_name": "Grid G0012",
+            "lst_mean_C": 43.12,
+            "lst_max_C": 49.46,
+            "burden_score": 1.646
+          },
+          {
+            "GEOID": "G0498",
+            "acs_name": "Grid G0498",
+            "lst_mean_C": 43.02,
+            "lst_max_C": 51.95,
+            "burden_score": 1.625
+          },
+          {
+            "GEOID": "G0036",
+            "acs_name": "Grid G0036",
+            "lst_mean_C": 42.99,
+            "lst_max_C": 50.56,
+            "burden_score": 1.618
+          },
+          {
+            "GEOID": "G0425",
+            "acs_name": "Grid G0425",
+            "lst_mean_C": 42.95,
+            "lst_max_C": 50.18,
+            "burden_score": 1.61
+          },
+          {
+            "GEOID": "G0035",
+            "acs_name": "Grid G0035",
+            "lst_mean_C": 42.92,
+            "lst_max_C": 50.92,
+            "burden_score": 1.603
+          },
+          {
+            "GEOID": "G0549",
+            "acs_name": "Grid G0549",
+            "lst_mean_C": 42.89,
+            "lst_max_C": 53.03,
+            "burden_score": 1.597
+          },
+          {
+            "GEOID": "G0496",
+            "acs_name": "Grid G0496",
+            "lst_mean_C": 42.89,
+            "lst_max_C": 51.01,
+            "burden_score": 1.597
+          },
+          {
+            "GEOID": "G0529",
+            "acs_name": "Grid G0529",
+            "lst_mean_C": 42.76,
+            "lst_max_C": 48.44,
+            "burden_score": 1.57
+          },
+          {
+            "GEOID": "G0449",
+            "acs_name": "Grid G0449",
+            "lst_mean_C": 42.64,
+            "lst_max_C": 58.25,
+            "burden_score": 1.544
+          }
+        ],
+        "highest_lst_tract": {
+          "GEOID": "G0465",
+          "acs_name": "Grid G0465",
+          "lst_mean_C": 43.61,
+          "lst_max_C": 49.84,
+          "burden_score": 1.749
+        },
+        "summary": "In Paris, France, the highest heat-equity burden tract is Grid G0465 (43.61\u00b0C, n/a income)."
+      },
+      "layer_correlations": {
+        "city": "Paris, France",
+        "tract_count": 576,
+        "layers_analyzed": [
+          "LST (\u00b0C)",
+          "Median income ($)",
+          "Population density (per km\u00b2)",
+          "Hispanic population share (%)",
+          "Black population share (%)"
+        ],
+        "correlations": [],
+        "summary": "No overlapping tract data for the selected layers.",
+        "note": "Pearson r measures linear association across census tracts, not causation. Values near 0 mean little linear relationship."
+      },
+      "validation": {
+        "reference_mean_C": 20.12,
+        "reference_temps_C": [
+          19.5,
+          21.2,
+          19.0,
+          20.8
+        ],
+        "lst_mean_C": 26.84,
+        "lst_median_C": 26.74,
+        "bias_C": 6.718,
+        "rmse_C": 8.107,
+        "mae_C": 7.037,
+        "n_reference_readings": 4,
+        "n_pixels": 39212955,
+        "regression_method": "quantile_matched",
+        "interpretation": "Reference readings are air temperature; satellite values are land-surface temperature (LST). Positive bias is expected on sunny days.",
+        "regression": {
+          "r2": 0.9173,
+          "rmse_C": 7.165,
+          "mae_C": 6.666,
+          "bias_C": 6.666,
+          "slope": 3.6869,
+          "intercept_C": -47.407,
+          "n_points": 4,
+          "method": "quantile_matched"
+        }
+      },
+      "validation_summary": "LST validation (your air-temperature references vs satellite land-surface temperature):\n- Reference mean: 20.12\u00b0C (4 readings)\n- Satellite LST mean: 26.84\u00b0C\n- Bias (LST \u2212 reference): 6.718\u00b0C\n- RMSE: 8.107\u00b0C\n- MAE: 7.037\u00b0C\n- Distribution comparison: R\u00b2 0.9173, RMSE 7.165\u00b0C (quantile-matched; add lat/lon in CSV for station regression)\n- Interpretation: reference readings are air temperature; satellite values are land-surface temperature (LST). LST is typically several degrees warmer on sunny days, so a positive bias is expected\u2014not a sign the retrieval failed."
+    },
+    "madrid_global_2026_06": {
+      "equity_burden": {
+        "city": "Madrid, Spain",
+        "methodology": "Burden score = z(LST) - z(median income) + 0.5*z(Hispanic %) + 0.5*z(Black %) + 0.25*z(population density). Higher score = greater combined heat and socioeconomic vulnerability. High LST alone does not imply high burden if income is high.",
+        "income_filter_usd": null,
+        "lst_top_quartile_C": 43.14,
+        "high_lst_tract_count": 0,
+        "tract_count_analyzed": 576,
+        "top_burdened_tracts": [
+          {
+            "GEOID": "G0089",
+            "acs_name": "Grid G0089",
+            "lst_mean_C": 51.08,
+            "lst_max_C": 54.76,
+            "burden_score": 3.284
+          },
+          {
+            "GEOID": "G0071",
+            "acs_name": "Grid G0071",
+            "lst_mean_C": 50.65,
+            "lst_max_C": 54.36,
+            "burden_score": 3.141
+          },
+          {
+            "GEOID": "G0047",
+            "acs_name": "Grid G0047",
+            "lst_mean_C": 48.83,
+            "lst_max_C": 54.37,
+            "burden_score": 2.538
+          },
+          {
+            "GEOID": "G0095",
+            "acs_name": "Grid G0095",
+            "lst_mean_C": 48.75,
+            "lst_max_C": 54.24,
+            "burden_score": 2.512
+          },
+          {
+            "GEOID": "G0218",
+            "acs_name": "Grid G0218",
+            "lst_mean_C": 48.68,
+            "lst_max_C": 50.81,
+            "burden_score": 2.488
+          },
+          {
+            "GEOID": "G0088",
+            "acs_name": "Grid G0088",
+            "lst_mean_C": 48.68,
+            "lst_max_C": 53.41,
+            "burden_score": 2.488
+          },
+          {
+            "GEOID": "G0046",
+            "acs_name": "Grid G0046",
+            "lst_mean_C": 48.67,
+            "lst_max_C": 51.93,
+            "burden_score": 2.485
+          },
+          {
+            "GEOID": "G0067",
+            "acs_name": "Grid G0067",
+            "lst_mean_C": 48.62,
+            "lst_max_C": 51.91,
+            "burden_score": 2.469
+          },
+          {
+            "GEOID": "G0090",
+            "acs_name": "Grid G0090",
+            "lst_mean_C": 48.45,
+            "lst_max_C": 53.43,
+            "burden_score": 2.412
+          },
+          {
+            "GEOID": "G0112",
+            "acs_name": "Grid G0112",
+            "lst_mean_C": 48.38,
+            "lst_max_C": 52.77,
+            "burden_score": 2.389
+          }
+        ],
+        "highest_lst_tract": {
+          "GEOID": "G0089",
+          "acs_name": "Grid G0089",
+          "lst_mean_C": 51.08,
+          "lst_max_C": 54.76,
+          "burden_score": 3.284
+        },
+        "summary": "In Madrid, Spain, the highest heat-equity burden tract is Grid G0089 (51.08\u00b0C, n/a income)."
+      },
+      "layer_correlations": {
+        "city": "Madrid, Spain",
+        "tract_count": 576,
+        "layers_analyzed": [
+          "LST (\u00b0C)",
+          "Median income ($)",
+          "Population density (per km\u00b2)",
+          "Hispanic population share (%)",
+          "Black population share (%)"
+        ],
+        "correlations": [],
+        "summary": "No overlapping tract data for the selected layers.",
+        "note": "Pearson r measures linear association across census tracts, not causation. Values near 0 mean little linear relationship."
+      },
+      "validation": {
+        "reference_mean_C": 22.73,
+        "reference_temps_C": [
+          21.4,
+          23.5,
+          21.8,
+          24.2
+        ],
+        "lst_mean_C": 40.29,
+        "lst_median_C": 41.16,
+        "bias_C": 17.565,
+        "rmse_C": 18.522,
+        "mae_C": 17.6,
+        "n_reference_readings": 4,
+        "n_pixels": 40691056,
+        "regression_method": "quantile_matched",
+        "interpretation": "Reference readings are air temperature; satellite values are land-surface temperature (LST). Positive bias is expected on sunny days.",
+        "regression": {
+          "r2": 0.8916,
+          "rmse_C": 18.184,
+          "mae_C": 17.792,
+          "bias_C": 17.792,
+          "slope": 3.9339,
+          "intercept_C": -48.881,
+          "n_points": 4,
+          "method": "quantile_matched"
+        }
+      },
+      "validation_summary": "LST validation (your air-temperature references vs satellite land-surface temperature):\n- Reference mean: 22.73\u00b0C (4 readings)\n- Satellite LST mean: 40.29\u00b0C\n- Bias (LST \u2212 reference): 17.565\u00b0C\n- RMSE: 18.522\u00b0C\n- MAE: 17.6\u00b0C\n- Distribution comparison: R\u00b2 0.8916, RMSE 18.184\u00b0C (quantile-matched; add lat/lon in CSV for station regression)\n- Interpretation: reference readings are air temperature; satellite values are land-surface temperature (LST). LST is typically several degrees warmer on sunny days, so a positive bias is expected\u2014not a sign the retrieval failed."
+    }
+  }
+}
