@@ -1769,11 +1769,16 @@ body {
 }
 
 .gf-center-viewport {
-  flex: 0 0 100%;
+  flex: 1 1 auto;
   display: flex;
   flex-direction: column;
   min-height: 0;
   overflow: hidden;
+}
+
+.gf-center:has(#gfValidationSection:not([hidden])) .gf-center-viewport {
+  flex: 0 0 auto;
+  height: clamp(220px, 46vh, 480px);
 }
 
 .gf-map-area {
@@ -2399,16 +2404,29 @@ body.gf-panel-resizing .gf-right-panel {
 
 .gf-published-body {
   margin: 0;
+  height: 100%;
+  min-height: 100vh;
+  overflow: hidden;
   background: var(--bg, #f4f6f8);
 }
 
+.gf-published-shell {
+  height: 100%;
+  min-height: 100vh;
+}
+
 .gf-published-shell .page-gfframe {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   min-height: 100vh;
 }
 
 .gf-published-shell .gf-app {
-  min-height: 100vh;
+  flex: 1;
+  min-height: 0;
+  height: auto;
+  border-radius: 0;
 }
 
 .gf-action-validation {
@@ -2426,10 +2444,14 @@ body.gf-panel-resizing .gf-right-panel {
   font-weight: 700;
 }
 
+.gf-center:has(#gfValidationSection:not([hidden])) {
+  scroll-padding-bottom: 1.5rem;
+}
+
 .gf-validation-section {
   flex: 0 0 auto;
   margin-top: 0;
-  padding: 1rem 1.1rem 1.35rem;
+  padding: 1rem 1.1rem 1.75rem;
   background: linear-gradient(180deg, #f8fbfd 0%, var(--card, #fff) 100%);
   border-top: 2px solid rgba(61, 126, 166, 0.35);
   scroll-margin-top: 8px;
