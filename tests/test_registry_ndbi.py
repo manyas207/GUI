@@ -12,6 +12,8 @@ class RegistryNDBITest(unittest.TestCase):
 
     def test_ndvi_model_imports(self) -> None:
         self.assertEqual(NDVI_MODEL.id, "ndvi")
+        self.assertEqual(NDVI_MODEL.primary_metric, "ndvi_mean")
+        self.assertIn("ndvi_mean", NDVI_MODEL.vector_fields)
 
 
 if __name__ == "__main__":

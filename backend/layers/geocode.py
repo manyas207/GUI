@@ -284,6 +284,20 @@ def geocode_address(address: str, *, timeout: int = 30) -> dict:
             us = _us_from_centroid_and_census(address, centroid[0], centroid[1], timeout=timeout)
             if us:
                 return us
+        # One-line Census geocoder often misses smaller cities; resolve via Nominatim + FIPS lookup.
+        try:
+            nom = _geocode_via_nominatim(address, countrycodes="us", timeout=timeout)
+            us = _us_from_centroid_and_census(
+                address, nom["latitude"], nom["longitude"], timeout=timeout
+            )
+            if us:
+                return us
+        except (ValueError, ConnectionError):
+            pass
+        raise ValueError(
+            f"Could not geocode US address: {address!r}. "
+            "Try a city and state abbreviation, e.g. \"Round Rock, TX\"."
+        )
 
     if centroid and key not in US_CENTROID_KEYS:
         return _global_from_centroid(address, centroid[0], centroid[1])

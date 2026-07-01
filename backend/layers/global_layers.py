@@ -90,10 +90,10 @@ def _build_zone_geojson(lat: float, lon: float, cache_dir: Path, key: str) -> tu
 def load_global_city_layers(geocode: dict, address: str, *, cache_dir: Path) -> dict:
     """Build analysis zones for global cities (geometry only — used for LST zonal join)."""
     from backend.layers.orchestrator import (
+        ZONE_SOURCE_GRID,
         _build_map_previews,
         _ensure_vector_layer,
         _summary_stats,
-        city_cache_key,
     )
 
     lat = float(geocode["latitude"])
@@ -102,13 +102,10 @@ def load_global_city_layers(geocode: dict, address: str, *, cache_dir: Path) -> 
 
     geojson, zone_source = _build_zone_geojson(lat, lon, cache_dir, key)
 
-    # Replace stale OSM (or other) zone GPKGs so post_process uses the fishnet.
-    gpkg_path = cache_dir / "gpkg" / f"{city_cache_key(address)}.gpkg"
-    if gpkg_path.exists():
-        gpkg_path.unlink()
-
     map_previews = _build_map_previews(geojson, address, cache_dir)
-    vector_layer = _ensure_vector_layer(geojson, address, cache_dir)
+    vector_layer = _ensure_vector_layer(
+        geojson, address, cache_dir, zone_source=ZONE_SOURCE_GRID
+    )
 
     summary = _summary_stats(geojson, geocode)
     summary["zone_type"] = "analysis_grid"

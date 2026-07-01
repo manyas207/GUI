@@ -1,33 +1,46 @@
 import { createPlugin } from "../model_plugin.js";
 
+const NDVI_COLOR_STOPS = [
+  "#1f78b4",
+  "#8c510a",
+  "#f6e85f",
+  "#7fc97f",
+  "#33a02c",
+  "#006d2c",
+];
+
+function buildRangeInterpolate(valueExpr, range, colors) {
+  const stops = colors.length;
+  const expr = ["interpolate", ["linear"], valueExpr];
+  for (let i = 0; i < stops; i += 1) {
+    const t = stops === 1 ? 0 : i / (stops - 1);
+    expr.push(range.min + t * (range.max - range.min));
+    expr.push(colors[i]);
+  }
+  return expr;
+}
+
 export default createPlugin({
   id: "ndvi",
 
   presentation: {
     dashboard: "equity",
     choroplethField: "ndvi_mean",
-
-    primaryMetricKeys: ["ndvi_mean"],
-
+    primaryMetricKeys: ["ndvi_mean", "tract_mean_ndvi"],
     runVerb: "NDVI Vegetation Analysis",
     runProgressStart: "Starting NDVI vegetation analysis…",
     runProgressWorking: "Calculating NDVI from Landsat Red Band B4 and NIR Band B5…",
-
     barChartLabelProject: "Mean NDVI",
     barChartHeadingProject: "Mean NDVI by city",
-
     analysisLayerLabel: "NDVI map",
     legendLabel: "NDVI",
     metricUnit: "",
-
     cardTitle: "Run NDVI vegetation analysis",
-    portfolioHint: "Upload Landsat Red Band B4 and NIR Band B5.",
+    portfolioHint: "Upload Landsat SR_B4 and SR_B5 from the same scene.",
     fileDropTitle: "Landsat B4 and B5",
-
     tractPopupMetricLabel: "Mean NDVI",
     tractDetailLabel: "Mean NDVI",
     chatAnalysisLabel: "NDVI vegetation analysis",
-
     emptyProjectHint:
       "No cities in this project. Upload Landsat B4 and B5 to run NDVI vegetation analysis.",
   },
@@ -40,47 +53,52 @@ export default createPlugin({
     return field === "ndvi_mean";
   },
 
-  renderLegend() {
+  renderLegend({ field, tractLegendRange, pres, isAnalysisLayer }) {
+    if (!isAnalysisLayer || field !== "ndvi_mean") return null;
+    if (tractLegendRange) {
+      return {
+        title: `${pres.legendLabel || "NDVI"} (this city)`,
+        low: tractLegendRange.actualMin.toFixed(2),
+        high: tractLegendRange.actualMax.toFixed(2),
+        colorStops: NDVI_COLOR_STOPS,
+      };
+    }
     return {
-      title: "NDVI",
+      title: pres.legendLabel || "NDVI",
       low: "Low vegetation",
       high: "High vegetation",
-      colorStops: [
-        "#1f78b4", // Water / very low NDVI
-        "#8c510a", // Bare soil / non-vegetation
-        "#f6e85f", // Sparse vegetation
-        "#7fc97f", // Moderate vegetation
-        "#1a9850", // High vegetation
-      ],
+      colorStops: NDVI_COLOR_STOPS,
     };
   },
 
-choroplethFillPaint(field) {
-  return {
-    "fill-color": [
-      "step",
-      ["coalesce", ["to-number", ["get", field]], 0],
+  choroplethFillPaint(field, valueRange, { isAnalysisLayer }) {
+    if (!this.usesLocalValueScale(field) || !isAnalysisLayer) return null;
 
-      "#1f78b4",   // < 0.18
-      0.18, "#8c510a",   // 0.18–0.25
-      0.25, "#f6e85f",   // 0.25–0.30
-      0.30, "#7fc97f",   // 0.30–0.35
-      0.35, "#33a02c",   // 0.35–0.40
-      0.40, "#006d2c"    // > 0.40
-    ],
-    "fill-opacity": 0.90,
-  };
-},
+    const hasValue = ["all", ["has", field], ["!=", ["typeof", ["get", field]], "undefined"]];
+    const value = ["to-number", ["get", field]];
+    const range = valueRange || { min: 0.1, max: 0.55 };
+
+    return {
+      "fill-color": [
+        "case",
+        hasValue,
+        buildRangeInterpolate(value, range, NDVI_COLOR_STOPS),
+        "#d8dde3",
+      ],
+      "fill-opacity": ["case", hasValue, 0.9, 0.35],
+    };
+  },
 
   tractPopupMetric(props) {
     const value = props.ndvi_mean;
+    const density = props.ndvi_density;
 
     return `
       <div class="gf-tract-popup-metric">
         ${value != null ? Number(value).toFixed(3) : "—"}
       </div>
       <div class="gf-tract-popup-metric-label">
-        Mean NDVI
+        Mean NDVI${density ? ` · ${density}` : ""}
       </div>
     `;
   },

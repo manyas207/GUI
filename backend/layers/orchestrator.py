@@ -36,6 +36,9 @@ VECTOR_QUERY_FIELDS = [
     "population_density_per_km2",
 ]
 
+ZONE_SOURCE_CENSUS = "census_tracts"
+ZONE_SOURCE_GRID = "analysis_grid"
+
 def _summary_stats(geojson: dict, geocode: dict) -> dict:
     populations = []
     incomes = []
@@ -90,19 +93,29 @@ def _geojson_to_gdf(geojson: dict) -> gpd.GeoDataFrame:
     return gdf
 
 
-def _ensure_vector_layer(geojson: dict, address: str, cache_dir: Path) -> dict:
-    """Write tract GeoPackage once per city; GeoJSON is derived on demand."""
+def _ensure_vector_layer(
+    geojson: dict,
+    address: str,
+    cache_dir: Path,
+    *,
+    zone_source: str,
+) -> dict:
+    """Write tract GeoPackage for one city; GeoJSON is derived on demand."""
     gpkg_dir = cache_dir / "gpkg"
     gpkg_dir.mkdir(parents=True, exist_ok=True)
 
     key = city_cache_key(address)
     gpkg_path = gpkg_dir / f"{key}.gpkg"
+    source_path = gpkg_dir / f"{key}.zone_source.txt"
 
-    if not gpkg_path.exists():
-        gdf = _geojson_to_gdf(geojson)
-        gdf.to_file(gpkg_path, driver="GPKG", layer=TRACT_LAYER)
+    if source_path.exists():
+        cached_source = source_path.read_text(encoding="utf-8").strip()
+        if cached_source != zone_source and gpkg_path.exists():
+            gpkg_path.unlink()
 
     gdf = _geojson_to_gdf(geojson)
+    gdf.to_file(gpkg_path, driver="GPKG", layer=TRACT_LAYER)
+    source_path.write_text(zone_source, encoding="utf-8")
     west, south, east, north = gdf.total_bounds
 
     token = encode_preview_token(gpkg_path, cache_dir)
@@ -114,6 +127,13 @@ def _ensure_vector_layer(geojson: dict, address: str, cache_dir: Path) -> dict:
         "fields": VECTOR_QUERY_FIELDS,
         "layer": TRACT_LAYER,
     }
+
+
+def _fetch_acs_optional(state_fips: str, county_fips: str) -> tuple[dict, str | None]:
+    try:
+        return fetch_tract_acs(state_fips, county_fips), None
+    except (ValueError, ConnectionError) as exc:
+        return {}, str(exc)
 
 
 def load_vector_geojson(token: str, cache_dir: Path) -> dict:
@@ -239,14 +259,20 @@ def load_city_layers(address: str, *, cache_dir: Path) -> dict:
             geocode["county_fips"],
             cache_dir=cache_dir / "tiger",
         )
-        acs = fetch_tract_acs(geocode["state_fips"], geocode["county_fips"])
+        acs, acs_error = _fetch_acs_optional(geocode["state_fips"], geocode["county_fips"])
         geojson = merge_acs_into_geojson(geojson, acs)
 
         map_previews = _build_map_previews(geojson, address, cache_dir)
-        vector_layer = _ensure_vector_layer(geojson, address, cache_dir)
+        vector_layer = _ensure_vector_layer(
+            geojson, address, cache_dir, zone_source=ZONE_SOURCE_CENSUS
+        )
 
         summary = _summary_stats(geojson, geocode)
         tract_source = "Census TIGER shapefile (cached)" if (cache_dir / "tiger").exists() else "Census TIGER"
+        if acs_error:
+            demographics = f"Unavailable ({acs_error})"
+        else:
+            demographics = f"Census ACS 5-year ({geocode['state_fips']}-{geocode['county_fips']})"
 
         result = {
             "address": address,
@@ -258,7 +284,7 @@ def load_city_layers(address: str, *, cache_dir: Path) -> dict:
             "sources": {
                 "geocoder": "Census Geocoder API",
                 "tracts": tract_source,
-                "demographics": f"Census ACS 5-year ({geocode['state_fips']}-{geocode['county_fips']})",
+                "demographics": demographics,
                 "vector_layer": "Cached GeoPackage + GeoJSON (MapLibre)",
                 "map_render": (
                     "Server-side PNG choropleth (matplotlib)"
